@@ -6,6 +6,10 @@ One coin can trade in hundreds of pools across many exchanges. Some are deep. So
 
 ![Poolwise landing page](docs/landing.png)
 
+| Copycat caught | Best pool for BONK | In the Telegram bot |
+|---|---|---|
+| ![Try it box flagging a copycat Bonk](docs/try-copycat.png) | ![Try it box picking the best BONK pool](docs/try-bonk.png) | ![Bot reply for the copycat Bonk (real reply, redrawn from the demo video)](docs/bot-copycat.png) |
+
 ## A real example
 
 Two different coins are called Bonk. This is the reply for the one that is *not* listed on CoinGecko (captured 15 December 2026, buttons left out):
