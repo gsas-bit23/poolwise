@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-12-15T10:54:45.266Z",
+  "replies": [
+    {
+      "tab": "$BONK",
+      "input": "$BONK",
+      "html": "<b>Bonk</b> · $0.00000178\n<code>DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</code>\n\n✅ <b>Best pool: Orca · Bonk/SOL</b>\nDeepest pool with $173K liquidity and $121K traded by 2,005 wallets in 24h. That usually means the lowest slippage.\nScore 80/100 · first seen 7 months ago\n\n<b>Coin check</b>\n🟢 OK: minting off, freeze off, top 10 hold 40%\n\n<b>Pools to skip</b> (9 flagged, 39 other top pools checked)\n🟡 Meteora · Bonk/SOL: <b>Thin pool.</b> Only $4.7K of liquidity. Even a small trade moves the price against you.\n🟡 Meteora · Bonk/SOL: <b>Thin pool.</b> Only $3.6K of liquidity. Even a small trade moves the price against you.\n🟡 Orca · Bonk/USDC: <b>Thin pool.</b> Only $1.9K of liquidity. Even a small trade moves the price against you.\nℹ️ 19 pools are for other coins, with Bonk only as the payment side.\n\nData by Coingecko API",
+      "buttons": [
+        [
+          "Swap on Jupiter"
+        ],
+        [
+          "Open in Phantom",
+          "Pool chart"
+        ],
+        [
+          "See more flagged pools (9)"
+        ]
+      ]
+    },
+    {
+      "tab": "A copycat",
+      "input": "BonkUg9t46HnxF4erZzmnB4Ae6oEcDS4V66zqUoUhwWY",
+      "html": "<b>Bonk</b> · $0.00000656\n<code>BonkUg9t46HnxF4erZzmnB4Ae6oEcDS4V66zqUoUhwWY</code>\n\n🔴 <b>Risky. Best pool we found: Raydium (CLMM) · Bonk/USDC</b>\nThe only pool we found for this coin: $1.73M liquidity and under $1 traded by 1 wallet in 24h.\nScore 0/100 · first seen 9 months ago\n🔴 <b>Hollow pool.</b> Shows $1.73M, but only $5 of that is USDC. The rest is the coin itself, so there is almost nothing to sell into.\n🔴 <b>Ghost pool.</b> Shows $1.73M of liquidity, but only 1 wallet traded in 24h.\n\n<b>Coin check</b>\n🔴 <b>Can be frozen.</b> The freeze authority is still active. Its holder can lock your coins so you cannot sell.\n🔴 <b>Few big holders.</b> Top 10 wallets hold over 99%. Some may be exchanges or pools, but a big seller can crash the price.\n🟡 <b>Not the listed coin.</b> CoinGecko lists a different Bonk (DezX…B263). This one only shares the name.\n🟢 OK: minting off\n\nData by Coingecko API",
+      "buttons": [
+        [
+          "Check the listed Bonk instead"
+        ],
+        [
+          "⚠️ Swap on Jupiter (risky)"
+        ],
+        [
+          "Open in Phantom",
+          "Pool chart"
+        ]
+      ]
+    },
+    {
+      "tab": "A new coin",
+      "input": "E5mouECGTB7d4tq4hypjC4GpjU1NJg6vEeHsMkW4pump",
+      "html": "<b>Trenchmas</b> · $0.00000607\n<code>E5mouECGTB7d4tq4hypjC4GpjU1NJg6vEeHsMkW4pump</code>\n\n🔴 <b>Risky. Best pool we found: Pump.​fun · Trenchmas/SOL</b>\nThe only pool we found for this coin: $3.3K liquidity and $11K traded by 151 wallets in 24h.\nScore 20/100 · first seen 4 minutes ago\nℹ️ Still on its launch curve (67% filled). It has not reached a normal pool yet.\n🟡 <b>Thin pool.</b> Only $3.3K of liquidity. Even a small trade moves the price against you.\n🟡 <b>Brand new.</b> Pool is only 4 minutes old. No track record yet.\n\n<b>Coin check</b>\n🟢 OK: minting off, freeze off\n⚪ No data yet: top holders\n\nData by Coingecko API",
+      "buttons": [
+        [
+          "⚠️ Swap on Jupiter (risky)"
+        ],
+        [
+          "Open in Phantom",
+          "Pool chart"
+        ]
+      ]
+    }
+  ],
+  "compare": {
+    "real": {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "dex": "Orca",
+      "pair": "Bonk/SOL",
+      "shownUsd": 173352.8326,
+      "cashUsd": 57541.80677747277,
+      "cashSymbol": "SOL",
+      "wallets24h": 2005,
+      "score": 80
+    },
+    "copycat": {
+      "address": "BonkUg9t46HnxF4erZzmnB4Ae6oEcDS4V66zqUoUhwWY",
+      "symbol": "Bonk",
+      "dex": "Raydium (CLMM)",
+      "pair": "Bonk/USDC",
+      "shownUsd": 1733847.8756,
+      "cashUsd": 5.228892757358051,
+      "cashSymbol": "USDC",
+      "wallets24h": 1,
+      "score": 0
+    }
+  }
+}
