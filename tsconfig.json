@@ -5,5 +5,5 @@
     "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true,
     "types": ["node"]
   },
-  "include": ["packages/core/**/*.ts", "apps/bot/**/*.ts"]
+  "include": ["packages/core/**/*.ts", "apps/bot/**/*.ts", "scripts/*.ts"]
 }
