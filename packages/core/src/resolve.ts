@@ -1,6 +1,6 @@
 import { isSolanaAddress } from './base58.ts';
 import { CoinGeckoError, type ApiList, type CoinGecko } from './coingecko.ts';
-import { PAY_MINTS, T } from './constants.ts';
+import { T } from './constants.ts';
 import { num, stripNet, tokenRefs } from './normalize.ts';
 import type { Candidate } from './types.ts';
 
@@ -79,15 +79,7 @@ export async function resolveQuery(cg: CoinGecko, query: string): Promise<Resolu
     }
   }
 
-  // Nothing matches: offer the closest coins instead of guessing one.
-  if (!found.length) {
-    const seen = new Set<string>();
-    for (const p of pools?.data ?? []) {
-      const address = stripNet(p.relationships?.base_token?.data?.id ?? '');
-      const t = inPools.find((x) => x.address === address);
-      if (t && !PAY_MINTS.has(address) && !seen.has(address)) { seen.add(address); found.push(t); }
-    }
-  }
+  // Nothing matches exactly: say so instead of offering loosely related coins (junk text like "asdf qwer!!").
   if (!found.length) return { query, candidates: [], hidden: 0, elsewhere };
 
   found = found.slice(0, 30);

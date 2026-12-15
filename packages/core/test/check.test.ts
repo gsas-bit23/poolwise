@@ -130,3 +130,23 @@ test('global request cap protects the quota', async () => {
   assert.equal(sent(), 2);
 });
 
+
+test('junk text with no exact symbol or name match says nothing was found', async () => {
+  const calls: string[] = [];
+  const fetch = (async (url: string | URL | Request) => {
+    const path = String(url);
+    calls.push(path);
+    if (path.includes('/search?')) return Response.json({ coins: [] });
+    if (path.includes('/onchain/search/pools')) {
+      return Response.json({
+        data: [{ id: 'solana_p1', type: 'pool', attributes: { address: 'p1', name: 'ASDF / SOL', reserve_in_usd: '2700' },
+          relationships: { base_token: { data: { id: 'solana_Asdf111', type: 'token' } }, quote_token: { data: { id: 'solana_So11111111111111111111111111111111111111112', type: 'token' } }, dex: { data: { id: 'pump-fun', type: 'dex' } } } }],
+        included: [{ id: 'solana_Asdf111', type: 'token', attributes: { address: 'Asdf111', symbol: 'ASDF', name: 'asdf' } }],
+      });
+    }
+    return Response.json({ data: [] });
+  }) as typeof globalThis.fetch;
+  const o = await lookup({ cg: new CoinGecko({ apiKey: 'test', fetch, retryDelayMs: 1 }), chain: null }, 'asdf qwer!!');
+  assert.equal(o.kind, 'none');
+  assert.match(formatOutcome(o).html, /No Solana coin found/);
+});

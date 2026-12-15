@@ -75,7 +75,7 @@ export function PoolCompare({ real, copycat }: { real: Side; copycat: Side }) {
           }
           // The words appear only once the number is the real one.
           tl.fromTo(part('.cash span'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, end);
-          tl.fromTo(part('.score'), { opacity: 0, scale: 2, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: 'back.out(1.6)' }, end + 0.1);
+          tl.fromTo(part('.score'), { opacity: 0, scale: 1.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: 'back.out(1.6)' }, end + 0.1);
           return tl.progress(1).progress(0);
         });
         const stops = lines.map((tl, i) => watch(el.children[i]!.querySelector('.tank')!, 0.6, (v) => { if (v) tl.play(); else tl.pause(); }));
