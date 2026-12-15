@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+dist
+.vercel
+.env*
+!.env.example
+*keypair*.json
+keypairs/
+*.pem
+*.key
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,26 @@
+{
+  "name": "poolwise",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/core",
+    "apps/bot",
+    "apps/web"
+  ],
+  "scripts": {
+    "bot": "node --env-file-if-exists=.env apps/bot/src/index.ts",
+    "check": "node --env-file-if-exists=.env apps/bot/src/cli.ts",
+    "test": "node --test packages/core/test/*.test.ts apps/bot/test/*.test.ts",
+    "test:live": "node --env-file-if-exists=.env --test --test-concurrency=1 packages/core/test/live/*.live.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "web:dev": "npm --workspace apps/web run dev",
+    "web:build": "npm --workspace apps/web run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

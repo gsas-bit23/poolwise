@@ -1,0 +1,1 @@
+{"name":"@poolwise/bot","version":"0.1.0","private":true,"type":"module","dependencies":{"@poolwise/core":"*","grammy":"^1.48.0"}}
