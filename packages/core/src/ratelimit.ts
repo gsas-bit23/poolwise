@@ -1,6 +1,6 @@
-/** Sliding-window limit per user. */
-export class UserLimiter {
-  #hits = new Map<number, number[]>();
+/** Sliding-window limit per user: a Telegram id for the bot, a network address for the website. */
+export class UserLimiter<K = number> {
+  #hits = new Map<K, number[]>();
   readonly #max: number;
   readonly #windowMs: number;
   readonly #now: () => number;
@@ -8,7 +8,7 @@ export class UserLimiter {
   constructor(max = 8, windowMs = 60_000, now: () => number = Date.now) { this.#max = max; this.#windowMs = windowMs; this.#now = now; }
 
   /** 0 when allowed, otherwise the seconds to wait. */
-  take(user: number): number {
+  take(user: K): number {
     const now = this.#now();
     if (this.#hits.size > 10_000) for (const [u, t] of this.#hits) if ((t.at(-1) ?? 0) <= now - this.#windowMs) this.#hits.delete(u);
     const recent = (this.#hits.get(user) ?? []).filter((t) => t > now - this.#windowMs);

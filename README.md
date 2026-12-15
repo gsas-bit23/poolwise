@@ -2,7 +2,7 @@
 
 **Find the right Solana pool for a coin. Skip the traps.**
 
-One coin can trade in hundreds of pools across many exchanges. Some are deep. Some are empty, mispriced or fake. Poolwise is a free Telegram bot that checks a coin's busiest pools, names the best one, says why in plain words, and flags the ones to avoid.
+One coin can trade in hundreds of pools across many exchanges. Some are deep. Some are empty, mispriced or fake. Poolwise is a free Telegram bot that checks a coin's busiest pools, names the best one, says why in plain words, and flags the ones to avoid. The website has a live box that gives the same answer without Telegram.
 
 ![Poolwise landing page](docs/landing.png)
 
@@ -39,7 +39,7 @@ npm run bot             # starts the Telegram bot
 
 | Variable | Needed for |
 | --- | --- |
-| `COINGECKO_API_KEY` | Everything. Pro API key (Analyst plan or higher) |
+| `COINGECKO_API_KEY` | Everything, including the website's live box. Pro API key (Analyst plan or higher). Server-side only |
 | `TELEGRAM_BOT_TOKEN` | Running the bot |
 | `HELIUS_API_KEY` | Optional. Reads the coin's mint account on Solana |
 | `NEXT_PUBLIC_BOT_USERNAME` | Optional. Website button target, set at build time |
@@ -48,7 +48,8 @@ npm run bot             # starts the Telegram bot
 ```bash
 npm test             # unit and bot tests, offline
 npm run test:live    # BONK, JUP and a fresh pump.fun coin against the live API
-npm run web:dev      # website on localhost:3000
+npm run web:dev      # website on localhost:3000, reads the keys from your shell
+npm run web:build && npm run web:start   # production build
 ```
 
 ## How CoinGecko API is used
@@ -65,7 +66,7 @@ CoinGecko is the source of every price, pool and holder number. All calls go to 
 | `/onchain/networks/solana/pools/{address}` | Turns a pasted pool address into its coin |
 | `/onchain/search/pools?network=solana` | Finds coins by ticker or name, and listed look-alikes |
 | `/search` and `/coins/{id}` | Finds the CoinGecko-listed coin and its Solana address |
-| `/onchain/networks/solana/new_pools` | Picks a fresh pump.fun coin for the live test |
+| `/onchain/networks/solana/new_pools` | Finds the newest pump.fun coin for the website's live box and the live test |
 
 ## How Solana is used
 

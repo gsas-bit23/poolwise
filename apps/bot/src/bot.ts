@@ -1,9 +1,8 @@
 import { Bot, GrammyError, InlineKeyboard, type Context } from 'grammy';
 import {
-  BUSY, CoinGeckoError, FAILED, START, checkMint, formatOutcome, formatTraps, helpReply, isSolanaAddress, lookup, slowDown,
+  BUSY, CoinGeckoError, FAILED, START, UserLimiter, checkMint, formatOutcome, formatTraps, helpReply, isSolanaAddress, lookup, slowDown,
   type Deps, type Outcome, type Reply,
 } from '@poolwise/core';
-import { UserLimiter } from './ratelimit.ts';
 
 export interface BotOptions { token: string; deps: Deps; siteUrl?: string; limiter?: UserLimiter; botInfo?: Bot['botInfo'] }
 

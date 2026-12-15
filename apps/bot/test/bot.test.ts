@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CoinGecko, type Deps } from '@poolwise/core';
+import { CoinGecko, UserLimiter, type Deps } from '@poolwise/core';
 import { replay } from '../../../packages/core/test/helpers.ts';
 import { createBot } from '../src/bot.ts';
-import { UserLimiter } from '../src/ratelimit.ts';
 
 const FAKE = 'BonkUg9t46HnxF4erZzmnB4Ae6oEcDS4V66zqUoUhwWY';
 

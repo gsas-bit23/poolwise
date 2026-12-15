@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Overpass, Overpass_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Footer, Header } from '../components/Chrome.tsx';
+import { MOTION_FLAG } from '../components/motion.ts';
 import { SITE_URL } from '../site.ts';
 import './globals.css';
 
@@ -23,7 +24,8 @@ export const viewport: Viewport = { themeColor: '#0A6C95', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} /></head>
       <body><a className="skip" href="#main">Skip to content</a><Header />{children}<Footer /></body>
     </html>
   );

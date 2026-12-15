@@ -5,11 +5,11 @@
 ```
 packages/core   API client, scoring, warnings, reply text. No Telegram code.
 apps/bot        grammY bot (long polling) and the command-line harness
-apps/web        Next.js site, exported as static files
+apps/web        Next.js site: static pages plus one API route for the live box
 scripts         Fixture recorder and website example capture
 ```
 
-The bot and `npm run check` call the same `lookup()` and `formatOutcome()`, so the harness prints exactly what Telegram would receive. Node runs the TypeScript files directly, so there is no build step for the bot.
+The bot and `npm run check` call the same `lookup()` and `formatOutcome()`, so the harness prints exactly what Telegram would receive. The website's API route calls them too. Node runs the TypeScript files directly, so there is no build step for the bot.
 
 ## One check, step by step
 
@@ -72,6 +72,43 @@ Labels without a warning level: "Unusual pair" and "Another coin's pool" (the ch
 
 Thresholds were set by sampling trending, top and new Solana pools on 15 December 2026. Median trending pool: volume 2.9x liquidity, 5 trades per wallet.
 
+## Website
+
+`/` and `/docs` are prerendered. The live box on the home page calls one server route.
+
+### `GET /api/check`
+
+| Query | Result |
+| --- | --- |
+| `?q=<address, ticker, name or link>` | Same answer as sending that text to the bot |
+| `?q=<address>&view=traps` | The "See more flagged pools" list |
+| `?new=1` | Checks the newest pump.fun coin in `new_pools` |
+
+The answer is `{ kind, lines, buttons }`. `lines` is the bot reply split into plain strings, each marked as normal, bold or code. `buttons` holds either a link (Jupiter, Phantom, GeckoTerminal) or a follow-up check.
+
+| Status | `kind` | When |
+| --- | --- | --- |
+| 200 | `check`, `traps`, `pick`, `none`, `nopools`, `sol`, `evm`, `unknown` | Answered. Text that is not a coin gets `unknown` |
+| 400 | `invalid` | Empty, over 200 characters, or `view=traps` without an address |
+| 403 | `invalid` | Called by a page on another site |
+| 429 | `limited` | Over the limit. `Retry-After` is set |
+| 503 | `busy` | CoinGecko returned 429, 5xx or timed out, or our own per-minute cap was reached |
+| 503 | `off` | `COINGECKO_API_KEY` is missing or was refused |
+| 500 | `error` | Anything else |
+
+Every status carries a readable message in `lines`.
+
+- **Keys** are read on the server at request time. They are never in a response, a log line or the browser bundle.
+- **Coin names** are chosen by strangers. The server turns the bot's HTML into strings and React prints them as text, so there is no HTML injection anywhere on the site.
+- **Rate limit** is 12 requests a minute per address. The last `x-forwarded-for` entry is used, and IPv6 addresses share one counter per /64. Counters and caches live in memory, so on Vercel they are per instance. Add a Vercel Firewall rule for a hard global limit.
+
+### Motion
+
+- Server HTML is always the final state. A one-line script in `<head>` adds the `motion` class only when scripts run and the visitor has not asked for reduced motion. All hiding depends on that class, and CSS shows everything after five seconds if the scripts never arrive.
+- Headline, reveals, hover and water are CSS. Light on the water is one 20 KB texture drawn twice and moved with transforms.
+- GSAP is loaded after hydration for the example chat and the pool comparison. Both pause when off screen. The example chat also pauses on hover and focus, and has a stop button.
+- Example replies and pool numbers come from `apps/web/src/data/examples.json`, which holds captured output only.
+
 ## Limits and caching
 
 | What | Value |
@@ -80,8 +117,10 @@ Thresholds were set by sampling trending, top and new Solana pools on 15 Decembe
 | Search, pick-list totals | cached 60 s |
 | Token info, mint account, pool lookup | cached 5 min |
 | Coin details | cached 1 h |
-| Per user | 8 requests per minute |
-| All users together | 200 CoinGecko requests per minute |
+| Website answers | cached 45 s on the server, 30 s at Vercel's edge |
+| Telegram user | 8 requests per minute |
+| Website visitor | 12 requests per minute |
+| All users together | 200 CoinGecko requests per minute for the bot, 120 per website instance |
 
 Caches live in memory and share in-flight requests. Failed calls are not cached. A 429, 5xx or timeout is retried once (honouring `Retry-After` up to 3 s), then the user sees "Price data is busy right now".
 
@@ -104,7 +143,7 @@ Caches live in memory and share in-flight requests. Failed calls are not cached.
 
 ```bash
 npm run typecheck
-npm test            # offline: scoring, warnings, input, formatting, replayed API answers, bot updates
+npm test            # offline: scoring, warnings, input, formatting, replayed API answers, bot updates, website API route
 npm run test:live   # needs COINGECKO_API_KEY
 ```
 
@@ -122,7 +161,7 @@ pm2 logs poolwise-bot
 
 Telegram allows one long-polling process per token, so keep a single instance.
 
-**Website (Vercel).** Static export, no API keys. The project root is the repo root and `vercel.json` sets the build.
+**Website (Vercel).** A normal Next.js build. The project root is the repo root and `vercel.json` sets the build. Add `COINGECKO_API_KEY` (and optionally `HELIUS_API_KEY`) to the project's environment variables. Without it the pages work and the live box says it is switched off.
 
 ```bash
 vercel deploy --environment preview --build-env NEXT_PUBLIC_BOT_USERNAME=<username>

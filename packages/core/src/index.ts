@@ -5,6 +5,7 @@ export * from './coingecko.ts';
 export * from './constants.ts';
 export * from './format.ts';
 export * from './normalize.ts';
+export * from './ratelimit.ts';
 export * from './resolve.ts';
 export * from './score.ts';
 export * from './solana.ts';

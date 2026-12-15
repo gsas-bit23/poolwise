@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BotButton } from '../../components/BotButton.tsx';
 import { COIN_WARNINGS, POOL_WARNINGS, type WarningDoc } from '../../content/warnings.ts';
 
@@ -26,6 +27,7 @@ export default function Docs() {
           </ol>
           <p>The address is the safest choice. Anyone can create a coin with a famous name, but no two coins have the same address.</p>
           <BotButton />
+          <p>No Telegram? <Link href="/#try">Check a coin on this website</Link>. You get the same answer.</p>
         </section>
 
         <section id="read">
