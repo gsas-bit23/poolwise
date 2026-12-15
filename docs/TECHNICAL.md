@@ -122,10 +122,12 @@ pm2 logs poolwise-bot
 
 Telegram allows one long-polling process per token, so keep a single instance.
 
-**Website (Vercel).** Static export, no API keys. The Vercel project's root directory is the repo root and `vercel.json` sets the build.
+**Website (Vercel).** Static export, no API keys. The project root is the repo root and `vercel.json` sets the build.
 
 ```bash
-vercel deploy --target preview --build-env NEXT_PUBLIC_BOT_USERNAME=<username>
+vercel deploy --environment preview --build-env NEXT_PUBLIC_BOT_USERNAME=<username>
 ```
+
+Vercel makes the first deployment of a new project a Production one and refuses a preview before that. `vercel build` checks the build without deploying.
 
 Without `NEXT_PUBLIC_BOT_USERNAME` the Telegram button stays inactive instead of linking to a bot we do not own. Refresh the website examples with `node --env-file=.env scripts/capture-examples.ts <fresh pump.fun mint>`.
